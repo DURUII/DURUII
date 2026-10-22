@@ -2,7 +2,7 @@
 name: 杜睿
 header:
   - text: |
-      <span style="font-size: 1.2em; font-weight: bold;">求职意向：服务端开发工程师/AI 产品经理</span>
+      <span style="font-size: 1.2em; font-weight: bold;">求职意向：AI Agent Harness 工程师 / Product Engineer</span>
   - text: <span class="iconify" data-icon="ic:outline-cake"></span> 2002-01-16
     newLine: true
   - text: <span class="iconify" data-icon="tabler:phone"></span> (+86) 181-2021-7202
@@ -26,7 +26,7 @@ header:
 ~ 软件工程
 ~ 2020.09 - 2024.06
 - GPA 3.67/4：<u>专业前4%，年级前5%</u>
-<!-- - 主修课程：面向对象程序设计(88), 算法设计与分析(89), JAVA编程技术(96), JAVA EE架构(94), .NET架构(95), 移动平台软件设计(93), 软件工程(90), 软件设计与体系结构(93), 软件测试(96) -->
+- 主修课程：面向对象程序设计(88), 算法设计与分析(89), JAVA编程技术(96), JAVA EE架构(94), .NET架构(95), 移动平台软件设计(93), 软件工程(90), 软件设计与体系结构(93), 软件测试(96)
 - 校内荣誉：优秀毕业生&论文，优秀学生，“沁湖创客”大学生创新创业典型，连续四年获奖学金
 
 <span class="iconify" data-icon="simple-icons:coursera"></span> **CS61A: Structure and Interpretation of Computer Programs** [[<span class="iconify" data-icon="logos:github-icon"></span> CS61A](https://github.com/DURUII/Course-UCB-CS61A-Spring2021)]
@@ -37,6 +37,7 @@ header:
 ~ 2024.09 - 2027.06
 - 主修课程：机器学习(89)、语义技术与知识图谱(93)、高级算法设计与分析(91)
 - 校内荣誉：获国家奖学金
+- 科研成果：作为第一作者于 CCF-A 类国际顶级期刊发表论文一篇，[DOI: 10.1109/TMC.2026.3745991](https://ieeexplore.ieee.org/document/11744439)
 
 <!-- <span class="iconify" data-icon="simple-icons:coursera"></span> **Distributed Systems 分布式系统** [[<span class="iconify" data-icon="logos:github-icon"></span> MIT 6.824](https://github.com/DURUII/Course-MIT-6824-Spring2025)]
 ~ 2025.02 - 2025.06 -->
@@ -102,8 +103,6 @@ Hugging Face · Agents Course，Certificate of Excellence
 
 <!-- 湖北省第七届大学生艺术节，**团体二等奖**~ 2021.02 -->
 
-
-
 ## 实践经历
 
 新东方教育科技集团·武汉学校中学班教事业部，**助教组长管理岗**
@@ -122,14 +121,48 @@ Hugging Face · Agents Course，Certificate of Excellence
 腾讯未来产品经理训练营，**结营证书**
 ~ 2025.07 - 2025.08
 
-武汉金山办公软件有限公司Office产研事业部，**Go服务端开发实习生**
+武汉金山办公软件有限公司Office产研事业部，**Go服务端开发（实习）**
 ~ 2025.07 - 2025.08
-- 负责OCR业务的后端日志分析与功能开发。期间独立排查并分析百万级Kibana错误日志，梳理上下游调用链并优化超时与重试机制；基于Go + Gin + Redis实现OCR去水印与表格识别等接口开发，完善单例模式Option配置与上下文超时控制，复现并解决context canceled、HTTP Client超时等典型问题；撰写自动化脚本对比腾讯云与PCV模型识别效果，参与旧服务代码迁移与架构优化（DDD/IoC）。
-<!-- - 参与OCR业务的日志排查与问题定位，分析百万级Kibana错误日志并结合上下游调用链梳理问题来源，提升系统可观测性。
-- 基于Go语言对服务端核心模块进行调试与优化，复现并解决context canceled、HTTP Client超时等典型问题。
-- 参与OCR扫描、去水印及表格结构化识别等功能开发与测试，使用Redis、Gin框架及Option模式实现可配置化接口设计。
-- 对比测试腾讯云与PCV AI模型在文档识别精度上的差异，编写自动化脚本与UI测试流程，形成性能评估报告。
-- 参与运营活动后端需求开发与旧服务代码迁移，理解DDD/IoC架构思想，独立完成模块改造与联调上线。 -->
+- 使用 Kibana 对 OCR 业务百万级错误日志进行聚合筛选，按错误类型、客户端及版本定位高频问题，结合服务代码排查 context canceled、HTTP Client 超时等问题过程中同时阅读了 Go Context 源码，加深理解级联取消传播机制。
+- 开学季活动转调接口开发，接入测试环境出现空指针错误，这让我对 Option、单例模式初始化结合故障隔离、服务可用性有了更深的理解；联调过程中，针对零值结构体无法准确表达「耗尽」状态的问题，加深了对 Go 零值与指针语义，以及接口约定如何表达业务状态的理解。
+- 对比腾讯云与 PCV 的数据录表效果，编写样张下载、接口批量调用脚本及结果对比页面，结合异常样张与原始 JSON 排查并补齐服务端遗漏的响应字段；后续基于 50 张样张开展转表格效果及耗时对比。
+- 参与旧服务代码迁移，阅读并对比两套代码的请求处理与职责划分，处理 KS3 SDK 兼容、签名时区及 reqID 漏传等问题；对比不同作者编写的代码，观察传统分层与按请求对象组织处理逻辑的差异，分析参数校验、业务处理和外部服务调用的职责划分，加深了对 DDD/IoC 架构思想及代码组织方式的理解。
+<!-- - 参与OCR扫描、去水印及表格结构化识别等功能开发与测试，使用Option模式实现可配置化接口设计。
+- 对比测试腾讯云与PCV AI模型在文档识别精度上的差异，编写自动化脚本与UI测试流程，形成性能评估报告。 -->
+<!-- - 参与运营活动后端需求开发与旧服务代码迁移，理解DDD/IoC架构思想，完成模块改造与联调上线。 -->
+<!-- - 负责OCR业务的后端日志分析与功能开发。期间独立排查并分析百万级Kibana错误日志，梳理上下游调用链并优化超时与重试机制；基于Go + Gin + Redis实现OCR去水印与表格识别等接口开发，完善单例模式Option配置与上下文超时控制，复现并解决context canceled、HTTP Client超时等典型问题；撰写自动化脚本对比腾讯云与PCV模型识别效果，参与旧服务代码迁移与架构优化（DDD/IoC）。 -->
+
+上海冰鲸科技有限公司，**AI Agent Product Exploratory R&D（实习）**
+~ 2026.04 - 至今
+- 参与 Local-first Agent 与个人知识空间产品的 0–1 探索性研发。在产品定位与技术路线高度不确定、产设资源有限的超小规模团队中，我跨职能承担用户研究、技术研究与原型开发，推动“技术演进趋势洞察”向“产品方案与实际功能”转化。
+  - 早期，<u>针对自研 Harness 执行结果波动问题</u>，我质疑将失败简单归因于模型能力不足、温度参数设置不当的定性，通过引入 PinchBench 重复评测，结合最终产物、执行轨迹、缓存命中率多维观测、分析，提出假设并设计执行工具集消融实验验证不同工程配置对任务完成度的影响，定位到问题来自误判重复调用、动态工具裁剪导致工具可用性随轮次变化、工具输出压缩截断及错误语义信息不足、动态时间戳注入等问题。建议团队从 Agent Experience 视角审视工具可用性、上下文连续性，避免以局部 Token 节省为目标的过度工程化损害端到端执行效果。
+  - 后来，我开始研究 Agent Core 整体架构，通过请求抓包、源码研读，<span style="text-decoration: underline wavy;">我深入研究 Claude Code、Codex 的工具调用、上下文管理、Subagent、Prompt Cache、权限与容错机制</span>。在此基础上，通过社区观察、用户访谈、竞品传播叙事分析，我参加线下龙虾安装志愿活动，逐步能够跳出技术人员视角，运用同理心理解用户的认知方式、实际需求与使用障碍，与团队一同探索技术变量向产品价值的转化。进一步，我聚焦 GUI 与 Agent Core 的关系，通过逆向分析 Codex 定时任务、锚点评注与后续建议等交互机制，逐渐拥有了对于人机交互、信息架构、视觉排版方面的洞察。
+  - 出于对产品视觉与交互体验的追求，尽管缺乏前端开发经验，我仍主动承担大部分前端开发工作。一开始，<u>针对截图难以传递组件层级、设计变量与语义的问题</u>，通过与产设沟通，我引入 Figma MCP 以更好获取结构化设计上下文（字体、图标、不透明度等），后为了推动视觉表现、交互逻辑与接口解耦，我使用 Storybook 隔离验证组件及不同配置。<u>针对 Vibe Coding 实现流式对话存在卡顿、闪白与内容闪回等问题</u>，在接入 Chrome DevTools MCP 的情况下，自然语言反馈、截动图都无法解决问题后，我逐步开始思考如何使用性能分析测试驱动开发：通过阅读前端全链路优化实战博客，我逐步引入了 Web Vitals、Lighthouse 建立评价指标，结合 HAR、Performance 记录定位网络、主线程与渲染链路瓶颈，并针对难以被通用指标覆盖的问题，我设计专项 Benchmark，特别测量首次可见回复、流式期间输入响应、历史恢复耗时及内存开销等。通过 rAF 缓冲、Web Worker 与增量解析优化渲染，定位 Pinia 身份不一致、动画延迟累积等隐蔽缺陷；在 10 万字符多块 Markdown 测试下，累计待解析字符计数减少 98.93%，并建立回归检查。针对启动受完整历史加载阻塞问题，通过拆分外壳渲染与历史加载，推进依赖按需加载及冗余样式清理。在 Throttling 模拟接口响应延迟，首屏可见时间中位数由 1840.5 ms 降至 248 ms（下降 86.5%），目标 CSS 文件 gzip 体积减少 41.7%。
+  - <u>针对团队高频使用 Coding Agents 开发中并行修改摩擦、决策上下文丢失、同类缺陷反复的问题</u>，我推动 Agentic SDLC 工程治理：一方面以仓库级 AGENTS.md 和轻量 RFC／ADR 式 Agent Notes 记录决策动机、备选方案、适用边界与验证结果；另一方面，将将双语文档一致性纳入自动校验，接入 lint/CI 门禁，推动 Shift-left Testing、CI 与 BDD E2E 回归，使软性文字约定转为硬性机械门禁，提升变更可追溯性与验证流程完整性。
+
+<!-- - 自学 CS147 人机交互导论，CMU Agents、李宏毅机器学习 2026
+-5
+- Agent 评测（轨迹 & 产物）、PinchBench、工具集消融实验（只有 Bash 工具 72 分，完整工具集是 87 分；工具设计是最大环节）、Position Bias
+- 意图路由关键词硬编码问题
+- 主张与大模型共情，避免给 Codex 一次反馈解决一个用例，避免自我评价与修改测试代码带来的 Reward Hacking；主张不要过度压缩，不要刻意在系统提示词组装时添加时间戳，不要中途切换到便宜模型，工具应当懒加载
+- 例如，测试豆包新多模态模型的 visual primitives 能力
+- 用户意图天然带有「并发调研」和「定时执行」的倾向，例如分别是租房价格调研、影视飓风怀谷音频的下载加转录加人格整合到 soul.md、26 年新机参数的可溯源表格，以及六级查分监控加五月天抢票脚本
+- Logits Lens 可解释性技术复现，0.8B 模型复现 Anthropic 情绪功能向量
+- 本地 VLM 在噪声与压缩状态下的视觉鲁棒性实验
+- 端侧 ASR、VLM 模型评测，绘制离线、流式、说话人日志等的帕累托前沿
+- 6
+- 用户调研与访谈、竞品调研（从 QClaw、JVSClaw，到 OKF、Voice Agent，到 Jev、Reusrf、Muse）、闭源功能逆向拆解，尤其是 Claude Code、记忆与 auto-dream、权限&人机回环
+- 8
+- 基于 Codex App Server 实现的知识库应用，前端全链路性能优化，含设计系统、UX Critique、WebVitals 给出首屏加载量化分析，重点在对话流式渲染（坑很多，我会在离职前整理一份出来）
+- 工程重构与 DevOps 流程治理：将工程规范写入 AGENTS.md，提高可观测性、E2E、benchmark、双语文档 ADR、Lint、CI 门禁、结对编程、现场客户、环境分支和项目管理、TDD、自组织的站会等敏捷开发方法
+- 新增文案、文风的 skill
+- 9
+- 基于 directive 的后续建议组件 UI 和锚点评注功能
+- 基于 rrule 的 Scheduled Update Automation 工具
+- 从 Claude Code / Codex 导入对话记录和飞书知识库映射为文件系统的原型
+- 11
+- 基于 Jev 和 Agentic Tool 实现的文件夹 & 知识库整理原型搭建
+- 协助梳理并修复 TAC Security ESOF CASA 评估反馈问题 https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification?hl=zh-cn https://www.appdefensealliance.org/standards/casa -->
 
 ## 项目经历
 
@@ -211,7 +244,7 @@ Hugging Face · Agents Course，Certificate of Excellence
 ~ 2024.05
 
 2025年全国大学生英语竞赛A类，**国家特等奖**（<u>研究生，全省第四</u>）
-~ 2024.05
+~ 2025.05
 
 <!-- 2021年全国大学生英语竞赛C类，国家三等奖 ~ 2021.05 -->
 
